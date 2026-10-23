@@ -35,7 +35,7 @@
     <algorithm type = "LArTransverseAssociation"/>
     <algorithm type = "LArLongitudinalExtension"/>
     <algorithm type = "LArTransverseExtension"/>
-    <!--algorithm type = "LArCrossGapsAssociation"/-->
+    <algorithm type = "LArCrossGapsAssociation"/>
     <algorithm type = "LArNDCrossGapsExtension"/>
     <algorithm type = "LArOvershootSplitting"/>
     <algorithm type = "LArBranchSplitting"/>
@@ -135,7 +135,7 @@
             <tool type = "LArMissingTrackSegment"/>
             <tool type = "LArTrackSplitting"/>
             <tool type = "LArLongTracks"><MinMatchedFraction>0.75</MinMatchedFraction><MinXOverlapFraction>0.75</MinXOverlapFraction></tool>
-            <tool type = "LArTracksCrossingGaps"><MinMatchedFraction>0.75</MinMatchedFraction><MinXOverlapFraction>0.75</MinXOverlapFraction></tool>
+            <!--tool type = "LArTracksCrossingGaps"><MinMatchedFraction>0.75</MinMatchedFraction><MinXOverlapFraction>0.75</MinXOverlapFraction></tool-->
             <tool type = "LArMissingTrack"/>
         </TrackTools>
     </algorithm>
@@ -213,7 +213,7 @@
             <tool type = "LArMissingTrackSegment"/>
             <tool type = "LArTrackSplitting"/>
             <tool type = "LArLongTracks"><MinMatchedFraction>0.75</MinMatchedFraction><MinXOverlapFraction>0.75</MinXOverlapFraction></tool>
-            <tool type = "LArTracksCrossingGaps"><MinMatchedFraction>0.75</MinMatchedFraction><MinXOverlapFraction>0.75</MinXOverlapFraction></tool>
+            <!--tool type = "LArTracksCrossingGaps"><MinMatchedFraction>0.75</MinMatchedFraction><MinXOverlapFraction>0.75</MinXOverlapFraction></tool-->
             <tool type = "LArMissingTrack"/>
         </TrackTools>
     </algorithm>
@@ -245,10 +245,13 @@
         <OutputPfoListName>TrackParticles3D</OutputPfoListName>
     </algorithm>
     <algorithm type = "LArParticleRecovery">
+        <CheckGaps>false</CheckGaps>
         <InputClusterListNames>ClustersU ClustersV ClustersW</InputClusterListNames>
         <OutputPfoListName>TrackParticles3D</OutputPfoListName>
     </algorithm>
     <algorithm type = "LArParticleRecovery">
+        <CheckGaps>false</CheckGaps>
+        <InputClusterListNames>ClustersU ClustersV ClustersW</InputClusterListNames>
         <InputClusterListNames>ClustersU ClustersV ClustersW</InputClusterListNames>
         <OutputPfoListName>TrackParticles3D</OutputPfoListName>
         <VertexClusterMode>true</VertexClusterMode>
