@@ -1,5 +1,5 @@
 /**
- *  @file   larpandoracontent/LArTwoDReco/LArClusterAssociation/CrossGapsExtensionAlgorithm.h
+ *  @file   include/gaps/LArNDCrossGapsExtensionAlgorithm.h
  *
  *  @brief  Header file for the cross gaps extension algorithm class.
  *
@@ -16,7 +16,7 @@ namespace lar_content
 {
 
 /**
- *  @brief  CrossGapsExtensionAlgorithm class
+ *  @brief  LArNDCrossGapsExtensionAlgorithm class
  */
 class LArNDCrossGapsExtensionAlgorithm : public ClusterExtensionAlgorithm
 {
@@ -68,17 +68,6 @@ private:
      */
     bool IsAcrossGap(const pandora::CartesianVector& startPoint, const pandora::CartesianVector& endPoint, const pandora::HitType hitType) const;
 
-    /**
-     * @brief Calculate the length of the straight segment between two 3D positions that lies within a 3D gap
-     *
-     * @param pandora the pandora instance
-     * @param startPoint the start position
-     * @param endPoint the end position
-     * @param hitType the hitType
-     */
-    static float CalculateGapPathLength(const pandora::Pandora &pandora, const pandora::CartesianVector& startPoint,
-            const pandora::CartesianVector& endPoint, const pandora::HitType hitType);
-
     pandora::StatusCode ReadSettings(const pandora::TiXmlHandle xmlHandle);
 
     float m_minClusterLength;          ///<
@@ -90,4 +79,4 @@ private:
 
 } // namespace lar_content
 
-#endif // #ifndef LAR_CROSS_GAPS_EXTENSION_ALGORITHM_H
+#endif // #ifndef LAR_ND_CROSS_GAPS_EXTENSION_ALGORITHM_H
