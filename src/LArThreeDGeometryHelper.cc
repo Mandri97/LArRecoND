@@ -89,7 +89,7 @@ float LArThreeDGeometryHelper::CalculateGapPathLength(
 
     float gapFraction{0.f}, currentStart{0.f}, currentEnd{0.f};
 
-    for( const auto [start, end] : intervals )
+    for( const auto &[start, end] : intervals )
     {
         if(start > currentEnd)
         {
