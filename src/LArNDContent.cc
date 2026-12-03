@@ -31,6 +31,7 @@
 #include "SimpleClusterCreationThreeDAlgorithm.h"
 #include "SlicingThreeDAlgorithm.h"
 #include "gaps/LArNDCrossGapsExtensionAlgorithm.h"
+#include "TrackShowerId/LArNDThreeDLinearFitFeatureTool.h"
 
 // clang-format off
 #define LAR_ND_ALGORITHM_LIST(d)                                                                                                   \
@@ -53,7 +54,8 @@
     d("LArCheatingEventSlicingThreeD",          CheatingEventSlicingThreeDTool)                                                    \
     d("LArCheatingStitching",                   CheatingStitchingTool)                                                             \
     d("LArCheatingRockMuonTagging",             CheatingRockMuonTaggingTool)                                                       \
-    d("LArRockMuonTagging",             RockMuonTaggingTool)
+    d("LArRockMuonTagging",                     RockMuonTaggingTool)                                                               \
+    d("LArNDThreeDLinearFitFeatureTool",        LArNDThreeDLinearFitFeatureTool)
 
 #define FACTORY Factory
 
