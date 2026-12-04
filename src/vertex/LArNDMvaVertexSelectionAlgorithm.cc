@@ -1,7 +1,7 @@
 /**
- *  @file   larpandoracontent/LArVertex/MvaSelectionBaseAlgorithm.cc
+ *  @file   src/vertex/LArNDMvaVertexSelectionAlgorithm.cc
  *
- *  @brief  Implementation of the mva vertex selection algorithm class.
+ *  @brief  Implementation of the ND mva vertex selection algorithm class.
  *
  *  $Log: $
  */
@@ -21,7 +21,7 @@
 #include "larpandoracontent/LArVertex/RPhiFeatureTool.h"
 #include "larpandoracontent/LArVertex/ShowerAsymmetryFeatureTool.h"
 
-#include "LArNDMvaVertexSelectionAlgorithm.h"
+#include "vertex/LArNDMvaVertexSelectionAlgorithm.h"
 
 #include "larpandoracontent/LArUtility/KDTreeLinkerAlgoT.h"
 

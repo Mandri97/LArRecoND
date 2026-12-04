@@ -1,12 +1,12 @@
 /**
- *  @file   larpandoracontent/LArVertex/MvaVertexSelectionAlgorithm.h
+ *  @file   include/vertex/LArNDMvaVertexSelectionAlgorithm.h
  *
- *  @brief  Header file for the mva vertex selection algorithm class.
+ *  @brief  Header file for the ND mva vertex selection algorithm class.
  *
  *  $Log: $
  */
-#ifndef LAR_LArNDMVA_VERTEX_SELECTION_ALGORITHM_H
-#define LAR_LArNDMVA_VERTEX_SELECTION_ALGORITHM_H 1
+#ifndef LAR_ND_MVA_VERTEX_SELECTION_ALGORITHM_H
+#define LAR_ND_MVA_VERTEX_SELECTION_ALGORITHM_H 1
 
 #include "Api/PandoraContentApi.h"
 
@@ -16,7 +16,7 @@
 
 #include "larpandoracontent/LArHelpers/LArMCParticleHelper.h"
 
-#include "LArNDTrainedVertexSelectionAlgorithm.h"
+#include "vertex/LArNDTrainedVertexSelectionAlgorithm.h"
 
 #include <random>
 
@@ -31,7 +31,7 @@ class KDTreeNodeInfoT;
 //------------------------------------------------------------------------------------------------------------------------------------------
 
 /**
- *  @brief  MvaVertexSelectionAlgorithm class
+ *  @brief  LArNDMvaVertexSelectionAlgorithm class
  */
 template <typename T>
 class LArNDMvaVertexSelectionAlgorithm : public LArNDTrainedVertexSelectionAlgorithm
@@ -87,4 +87,4 @@ typedef LArNDMvaVertexSelectionAlgorithm<SupportVectorMachine> LArNDSvmVertexSel
 
 } // namespace lar_content
 
-#endif // #ifndef LAR_MVA_VERTEX_SELECTION_ALGORITHM_H
+#endif // #ifndef LAR_ND_MVA_VERTEX_SELECTION_ALGORITHM_H

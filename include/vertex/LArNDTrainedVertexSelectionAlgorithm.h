@@ -1,12 +1,12 @@
 /**
- *  @file   larpandoracontent/LArVertex/TrainedVertexSelectionAlgorithm.h
+ *  @file   include/vertex/LArNDTrainedVertexSelectionAlgorithm.h
  *
- *  @brief  Header file for the trained vertex selection algorithm class.
+ *  @brief  Header file for the ND trained vertex selection algorithm class.
  *
  *  $Log: $
  */
-#ifndef LAR_LArNDTRAINED_VERTEX_SELECTION_ALGORITHM_H
-#define LAR_LArNDTRAINED_VERTEX_SELECTION_ALGORITHM_H 1
+#ifndef LAR_ND_TRAINED_VERTEX_SELECTION_ALGORITHM_H
+#define LAR_ND_TRAINED_VERTEX_SELECTION_ALGORITHM_H 1
 
 #include "Api/PandoraContentApi.h"
 
@@ -16,7 +16,7 @@
 
 #include "larpandoracontent/LArHelpers/LArMCParticleHelper.h"
 
-#include "LArNDVertexSelectionBaseAlgorithm.h"
+#include "vertex/LArNDVertexSelectionBaseAlgorithm.h"
 
 #include <random>
 
@@ -31,7 +31,7 @@ class KDTreeNodeInfoT;
 //------------------------------------------------------------------------------------------------------------------------------------------
 
 /**
- *  @brief  TrainedVertexSelectionAlgorithm class
+ *  @brief  LArNDTrainedVertexSelectionAlgorithm class
  */
 class LArNDTrainedVertexSelectionAlgorithm : public LArNDVertexSelectionBaseAlgorithm
 {
@@ -521,4 +521,4 @@ inline LArNDTrainedVertexSelectionAlgorithm::VertexSharedFeatureInfo::VertexShar
 
 } // namespace lar_content
 
-#endif // #ifndef LAR_TRAINED_VERTEX_SELECTION_ALGORITHM_H
+#endif // #ifndef LAR_ND_TRAINED_VERTEX_SELECTION_ALGORITHM_H

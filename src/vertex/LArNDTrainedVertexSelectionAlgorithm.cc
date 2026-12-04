@@ -1,7 +1,7 @@
 /**
- *  @file   larpandoracontent/LArVertex/LArNDTrainedVertexSelectionAlgorithm.cc
+ *  @file   src/vertex/LArNDTrainedVertexSelectionAlgorithm.cc
  *
- *  @brief  Implementation of the trained vertex selection algorithm class.
+ *  @brief  Implementation of the ND trained vertex selection algorithm class.
  *
  *  $Log: $
  */
@@ -22,7 +22,7 @@
 #include "larpandoracontent/LArVertex/RPhiFeatureTool.h"
 #include "larpandoracontent/LArVertex/ShowerAsymmetryFeatureTool.h"
 
-#include "LArNDTrainedVertexSelectionAlgorithm.h"
+#include "vertex/LArNDTrainedVertexSelectionAlgorithm.h"
 
 #include "larpandoracontent/LArUtility/KDTreeLinkerAlgoT.h"
 

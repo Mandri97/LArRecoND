@@ -1,12 +1,12 @@
 /**
- *  @file   larpandoracontent/LArVertex/VertexSelectionBaseAlgorithm.h
+ *  @file   include/vertex/LArNDVertexSelectionBaseAlgorithm.h
  *
- *  @brief  Header file for the vertex selection base algorithm class.
+ *  @brief  Header file for the ND vertex selection base algorithm class.
  *
  *  $Log: $
  */
-#ifndef LAR_LArNDVERTEX_SELECTION_BASE_ALGORITHM_H
-#define LAR_LArNDVERTEX_SELECTION_BASE_ALGORITHM_H 1
+#ifndef LAR_ND_VERTEX_SELECTION_BASE_ALGORITHM_H
+#define LAR_ND_VERTEX_SELECTION_BASE_ALGORITHM_H 1
 
 #include "larpandoracontent/LArVertex/VertexSelectionBaseAlgorithm.h"
 
@@ -16,7 +16,7 @@ namespace lar_content
 //------------------------------------------------------------------------------------------------------------------------------------------
 
 /**
- *  @brief  VertexSelectionBaseAlgorithm class
+ *  @brief  LArNDVertexSelectionBaseAlgorithm class
  */
 class LArNDVertexSelectionBaseAlgorithm : public VertexSelectionBaseAlgorithm
 {
@@ -80,4 +80,4 @@ private:
 
 } // namespace lar_content
 
-#endif // #ifndef LAR_LArNDVERTEX_SELECTION_BASE_ALGORITHM_H
+#endif // #ifndef LAR_ND_VERTEX_SELECTION_BASE_ALGORITHM_H

@@ -1,7 +1,7 @@
 /**
- *  @file   larpandoracontent/LArVertex/VertexSelectionBaseAlgorithm.cc
+ *  @file   src/vertex/LArNDVertexSelectionBaseAlgorithm.cc
  *
- *  @brief  Implementation of the vertex selection base algorithm class.
+ *  @brief  Implementation of the ND vertex selection base algorithm class.
  *
  *  $Log: $
  */
@@ -12,7 +12,7 @@
 
 #include "larpandoracontent/LArUtility/KDTreeLinkerAlgoT.h"
 
-#include "LArNDVertexSelectionBaseAlgorithm.h"
+#include "vertex/LArNDVertexSelectionBaseAlgorithm.h"
 
 using namespace pandora;
 
