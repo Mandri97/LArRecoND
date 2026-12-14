@@ -31,15 +31,16 @@ void LArNDVertexSelectionBaseAlgorithm::FilterVertexList(const VertexList *const
 {
     for (const Vertex *const pVertex : *pInputVertexList)
     {
+        const bool isInGap(this->IsVertexInGap(pVertex, TPC_3D));
         unsigned int nAcceptableViews(0);
 
-        if ((m_isEmptyViewAcceptable && kdTreeU.empty()) || this->IsVertexOnHit(pVertex, TPC_VIEW_U, kdTreeU))
+        if (!isInGap || (m_isEmptyViewAcceptable && kdTreeU.empty()) || this->IsVertexOnHit(pVertex, TPC_VIEW_U, kdTreeU))
             ++nAcceptableViews;
 
-        if ((m_isEmptyViewAcceptable && kdTreeV.empty()) || this->IsVertexOnHit(pVertex, TPC_VIEW_V, kdTreeV))
+        if (!isInGap || (m_isEmptyViewAcceptable && kdTreeV.empty()) || this->IsVertexOnHit(pVertex, TPC_VIEW_V, kdTreeV))
             ++nAcceptableViews;
 
-        if ((m_isEmptyViewAcceptable && kdTreeW.empty()) || this->IsVertexOnHit(pVertex, TPC_VIEW_W, kdTreeW))
+        if (!isInGap || (m_isEmptyViewAcceptable && kdTreeW.empty()) || this->IsVertexOnHit(pVertex, TPC_VIEW_W, kdTreeW))
             ++nAcceptableViews;
 
         if (nAcceptableViews >= m_minVertexAcceptableViews)
@@ -54,14 +55,15 @@ void LArNDVertexSelectionBaseAlgorithm::FilterVertexList(const VertexList *const
 float LArNDVertexSelectionBaseAlgorithm::GetVertexEnergy(const pandora::Vertex *const pVertex, const KDTreeMap &kdTreeMap) const
 {
     float totalEnergy(0.f);
+    const bool isInGap(this->IsVertexInGap(pVertex, TPC_3D));
 
-    if (this->IsVertexOnHit(pVertex, TPC_VIEW_U, kdTreeMap.at(TPC_VIEW_U)))
+    if (!isInGap && this->IsVertexOnHit(pVertex, TPC_VIEW_U, kdTreeMap.at(TPC_VIEW_U)))
         totalEnergy += this->VertexHitEnergy(pVertex, TPC_VIEW_U, kdTreeMap.at(TPC_VIEW_U));
 
-    if (this->IsVertexOnHit(pVertex, TPC_VIEW_V, kdTreeMap.at(TPC_VIEW_V)))
+    if (!isInGap && this->IsVertexOnHit(pVertex, TPC_VIEW_V, kdTreeMap.at(TPC_VIEW_V)))
         totalEnergy += this->VertexHitEnergy(pVertex, TPC_VIEW_V, kdTreeMap.at(TPC_VIEW_V));
 
-    if (this->IsVertexOnHit(pVertex, TPC_VIEW_W, kdTreeMap.at(TPC_VIEW_W)))
+    if (!isInGap && this->IsVertexOnHit(pVertex, TPC_VIEW_W, kdTreeMap.at(TPC_VIEW_W)))
         totalEnergy += this->VertexHitEnergy(pVertex, TPC_VIEW_W, kdTreeMap.at(TPC_VIEW_W));
 
     return totalEnergy;
@@ -78,6 +80,13 @@ bool LArNDVertexSelectionBaseAlgorithm::IsVertexOnHit(const Vertex *const pVerte
     kdTree.search(searchRegionHits, found);
 
     return (!found.empty());
+}
+
+//------------------------------------------------------------------------------------------------------------------------------------------
+
+bool LArNDVertexSelectionBaseAlgorithm::IsVertexInGap(const Vertex *const pVertex, const pandora::HitType hitType) const
+{
+    return LArGeometryHelper::IsInGap(this->GetPandora(), pVertex->GetPosition(), hitType, 0.f);
 }
 
 //------------------------------------------------------------------------------------------------------------------------------------------

@@ -39,6 +39,16 @@ protected:
     bool IsVertexOnHit(const pandora::Vertex *const pVertex, const pandora::HitType hitType, HitKDTree2D &kdTree) const;
 
     /**
+     *  @brief  Whether the vertex lies in a registered gap
+     *
+     *  @param  pVertex the address of the vertex
+     *  @param  hitType the relevant hit type
+     *
+     *  @return boolean
+     */
+    bool IsVertexInGap(const pandora::Vertex *const pVertex, const pandora::HitType hitType) const;
+
+    /**
      *  @brief  Filter the input list of vertices to obtain a reduced number of vertex candidates
      *
      *  @param  pInputVertexList the address of the input vertex list
